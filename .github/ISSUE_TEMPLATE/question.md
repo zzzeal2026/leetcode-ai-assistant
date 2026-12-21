@@ -3,11 +3,7 @@ name: 💬 Questions / Help
 about: If you have questions, please check our documents first
 ---
 
-Before you submit an question we recommend you to check out the [DOCUMENT](https://github.com/LeetCode-OpenSource/vscode-leetcode/blob/master/README.md) first.
-
-You can also find more information in:
-- [TROUBLESHOOTING](https://github.com/LeetCode-OpenSource/vscode-leetcode/wiki/Troubleshooting)
-- [FAQ](https://github.com/LeetCode-OpenSource/vscode-leetcode/wiki/FAQ)
+Before you submit a question, please check the [README](https://github.com/zzzeal2026/leetcode-ai-assistant/blob/master/README.md) and [existing issues](https://github.com/zzzeal2026/leetcode-ai-assistant/issues) first.
 
 ## 💬 Questions and Help
 

@@ -1,10 +1,10 @@
 {
-    "name": "vscode-leetcode",
-    "displayName": "LeetCode",
-    "description": "Solve LeetCode problems in VS Code with a unified two-column workbench and an OpenAI-compatible AI coding assistant",
+    "name": "leetcode-ai-assistant",
+    "displayName": "LeetCode AI Assistant",
+    "description": "LeetCode AI Assistant for VS Code: a unified two-column workbench and an OpenAI-compatible AI coding assistant",
     "version": "0.18.4",
-    "author": "LeetCode",
-    "publisher": "LeetCode",
+    "author": "PIAORAN",
+    "publisher": "zzzeal2026",
     "license": "MIT",
     "icon": "resources/LeetCode.png",
     "engines": {
@@ -12,9 +12,12 @@
     },
     "repository": {
         "type": "git",
-        "url": "https://github.com/zzzeal2026/vscode-leetcode"
+        "url": "https://github.com/zzzeal2026/leetcode-ai-assistant"
     },
-    "homepage": "https://github.com/zzzeal2026/vscode-leetcode/blob/master/README.md",
+    "homepage": "https://github.com/zzzeal2026/leetcode-ai-assistant",
+    "bugs": {
+        "url": "https://github.com/zzzeal2026/leetcode-ai-assistant/issues"
+    },
     "categories": [
         "Other",
         "Snippets"

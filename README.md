@@ -1,10 +1,10 @@
-# VS Code LeetCode + AI Coding Assistant
+# LeetCode AI Assistant
 
-> Solve LeetCode problems in VS Code with a unified two-column workbench and an OpenAI-compatible AI coding coach.
+> LeetCode AI Assistant for VS Code: a unified two-column workbench and an OpenAI-compatible AI coding assistant.
 
-This project is an open-source fork of [LeetCode-OpenSource/vscode-leetcode](https://github.com/LeetCode-OpenSource/vscode-leetcode) designed to eliminate tab clutter and give you a spoiler-free, context-aware AI coding assistant right beside your native VS Code editor.
+LeetCode AI Assistant is a standalone open-source VS Code extension that combines a unified two-column workbench with a context-aware, OpenAI-compatible AI coding assistant beside your native editor.
 
-## What's New in This Fork
+## Features
 
 ### 1. Unified Two-Column Workbench (`leetcode.unifiedWorkspace`)
 Click any problem in the **Problems** explorer to open a clean two-column layout in one step (no extra `Code Now` click or overlapping tabs):
@@ -32,8 +32,8 @@ Ask questions whenever you get stuck without leaving VS Code:
 ## Quick Start (Run From Source)
 
 ```bash
-git clone https://github.com/zzzeal2026/vscode-leetcode.git
-cd vscode-leetcode
+git clone https://github.com/zzzeal2026/leetcode-ai-assistant.git
+cd leetcode-ai-assistant
 npm install
 npm run compile
 ```
@@ -49,7 +49,7 @@ To install the extension permanently into your daily VS Code without pressing `F
 
 ```bash
 npx @vscode/vsce package
-code --install-extension vscode-leetcode-*.vsix
+code --install-extension leetcode-ai-assistant-*.vsix
 ```
 
 ## Development & Tests
@@ -96,5 +96,6 @@ npm run test:assistant
 
 ## License & Acknowledgements
 
-- Licensed under the [MIT License](LICENSE).
-- Based on [LeetCode-OpenSource/vscode-leetcode](https://github.com/LeetCode-OpenSource/vscode-leetcode) and [@skygragon](https://github.com/skygragon)'s [leetcode-cli](https://github.com/skygragon/leetcode-cli).
+Licensed under the [MIT License](LICENSE).
+
+This project builds on and improves the original [vscode-leetcode](https://github.com/LeetCode-OpenSource/vscode-leetcode) project by [LeetCode-OpenSource](https://github.com/LeetCode-OpenSource). It also builds on [@skygragon](https://github.com/skygragon)'s [leetcode-cli](https://github.com/skygragon/leetcode-cli).
