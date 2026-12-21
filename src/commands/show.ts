@@ -27,12 +27,14 @@ import { getActiveFilePath, selectWorkspaceFolder } from "../utils/workspaceUtil
 import * as wsl from "../utils/wslUtils";
 import { leetCodePreviewProvider } from "../webview/leetCodePreviewProvider";
 import { leetCodeSolutionProvider } from "../webview/leetCodeSolutionProvider";
+import { leetCodeWorkbenchProvider } from "../webview/leetCodeWorkbenchProvider";
 import * as list from "./list";
 import { getLeetCodeEndpoint } from "./plugin";
 import { globalState } from "../globalState";
 
 export async function previewProblem(input: IProblem | vscode.Uri, isSideMode: boolean = false): Promise<void> {
     let node: IProblem;
+    const triggeredFromCodeFile: boolean = input instanceof vscode.Uri;
 
     if (input instanceof vscode.Uri) {
         const activeFilePath: string = input.fsPath;
@@ -61,6 +63,17 @@ export async function previewProblem(input: IProblem | vscode.Uri, isSideMode: b
 
     const needTranslation: boolean = settingUtils.shouldUseEndpointTranslation();
     const descString: string = await leetCodeExecutor.getDescription(node.id, needTranslation);
+
+    if (settingUtils.useUnifiedWorkspace()) {
+        if (triggeredFromCodeFile) {
+            leetCodeWorkbenchProvider.showProblem(descString, node, "problem", false);
+        } else {
+            leetCodeWorkbenchProvider.showProblem(descString, node, "problem", true);
+            await showProblemInternal(node, true);
+        }
+        return;
+    }
+
     leetCodePreviewProvider.show(descString, node, isSideMode);
 }
 
@@ -155,7 +168,7 @@ async function fetchProblemLanguage(): Promise<string | undefined> {
     return language;
 }
 
-async function showProblemInternal(node: IProblem): Promise<void> {
+async function showProblemInternal(node: IProblem, workbenchAlreadyShown: boolean = false): Promise<void> {
     try {
         const language: string | undefined = await fetchProblemLanguage();
         if (!language) {
@@ -189,8 +202,23 @@ async function showProblemInternal(node: IProblem): Promise<void> {
 
         const descriptionConfig: IDescriptionConfiguration = settingUtils.getDescriptionConfiguration();
         const needTranslation: boolean = settingUtils.shouldUseEndpointTranslation();
+        const unified: boolean = settingUtils.useUnifiedWorkspace();
 
         await leetCodeExecutor.showProblem(node, language, finalPath, descriptionConfig.showInComment, needTranslation);
+
+        if (unified) {
+            if (!workbenchAlreadyShown) {
+                const descString: string = await leetCodeExecutor.getDescription(node.id, needTranslation);
+                leetCodeWorkbenchProvider.showProblem(descString, node, "problem", true);
+            }
+            await vscode.window.showTextDocument(vscode.Uri.file(finalPath), {
+                preview: false,
+                viewColumn: vscode.ViewColumn.Two,
+                preserveFocus: false,
+            });
+            return;
+        }
+
         const promises: any[] = [
             vscode.window.showTextDocument(vscode.Uri.file(finalPath), {
                 preview: false,

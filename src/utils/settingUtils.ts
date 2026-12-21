@@ -17,7 +17,7 @@ export function getWorkspaceFolder(): string {
 }
 
 export function getEditorShortcuts(): string[] {
-    return getWorkspaceConfiguration().get<string[]>("editor.shortcuts", ["submit", "test"]);
+    return getWorkspaceConfiguration().get<string[]>("editor.shortcuts", ["submit", "test", "assistant"]);
 }
 
 export function hasStarShortcut(): boolean {
@@ -27,6 +27,10 @@ export function hasStarShortcut(): boolean {
 
 export function shouldUseEndpointTranslation(): boolean {
     return getWorkspaceConfiguration().get<boolean>("useEndpointTranslation", true);
+}
+
+export function useUnifiedWorkspace(): boolean {
+    return getWorkspaceConfiguration().get<boolean>("unifiedWorkspace", true);
 }
 
 export function getDescriptionConfiguration(): IDescriptionConfiguration {

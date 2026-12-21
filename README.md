@@ -1,164 +1,100 @@
-# LeetCode
+# VS Code LeetCode + AI Coding Assistant
 
-> Solve LeetCode problems in VS Code
+> Solve LeetCode problems in VS Code with a unified two-column workbench and an OpenAI-compatible AI coding coach.
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/LeetCode-OpenSource/vscode-leetcode/master/resources/LeetCode.png" alt="">
-</p>
-<p align="center">
-  <a href="https://github.com/LeetCode-OpenSource/vscode-leetcode/actions?query=workflow%3ACI+branch%3Amaster">
-    <img src="https://img.shields.io/github/workflow/status/LeetCode-OpenSource/vscode-leetcode/CI/master?style=flat-square" alt="">
-  </a>
-  <a href="https://gitter.im/vscode-leetcode/Lobby">
-    <img src="https://img.shields.io/gitter/room/LeetCode-OpenSource/vscode-leetcode.svg?style=flat-square" alt="">
-  </a>
-  <a href="https://marketplace.visualstudio.com/items?itemName=LeetCode.vscode-leetcode">
-    <img src="https://img.shields.io/visual-studio-marketplace/d/LeetCode.vscode-leetcode.svg?style=flat-square" alt="">
-  </a>
-  <a href="https://github.com/LeetCode-OpenSource/vscode-leetcode/blob/master/LICENSE">
-    <img src="https://img.shields.io/github/license/LeetCode-OpenSource/vscode-leetcode.svg?style=flat-square" alt="">
-  </a>
-</p>
+This project is an open-source fork of [LeetCode-OpenSource/vscode-leetcode](https://github.com/LeetCode-OpenSource/vscode-leetcode) designed to eliminate tab clutter and give you a spoiler-free, context-aware AI coding assistant right beside your native VS Code editor.
 
-- English Document | [中文文档](https://github.com/LeetCode-OpenSource/vscode-leetcode/blob/master/docs/README_zh-CN.md)
+## What's New in This Fork
 
-## ❗️ Attention ❗️- Workaround to login to LeetCode endpoint
+### 1. Unified Two-Column Workbench (`leetcode.unifiedWorkspace`)
+Click any problem in the **Problems** explorer to open a clean two-column layout in one step (no extra `Code Now` click or overlapping tabs):
 
-> Note: If you are using `leetcode.cn`, you can just ignore this section.
+- **Left Column (Full-Height Workbench)**: Switch seamlessly between **`Problem`**, **`AI Assistant`**, and **`Result`** tabs with quick **`Test`**, **`Submit`**, and **`Sidebar`** toggle buttons. Switching problems updates the workbench in place.
+- **Right Column (Native VS Code Editor)**: Opens your solution file with full native language support (`rust-analyzer`, Pylance, clangd, TypeScript LSP, diagnostics, formatting, and keybindings).
 
-Recently we observed that [the extension cannot login to leetcode.com endpoint anymore](https://github.com/LeetCode-OpenSource/vscode-leetcode/issues/478). The root cause of this issue is that leetcode.com changed its login mechanism and so far there is no ideal way to fix that issue.
+### 2. Built-In AI Coding Assistant (OpenAI-Compatible)
+Ask questions whenever you get stuck without leaving VS Code:
 
-Thanks for [@yihong0618](https://github.com/yihong0618) provided a workaround which can somehow mitigate this. Now you can simply click the `Sign In` button and then select `Third Party` login or `Cookie` login.
-
-> Note: If you want to use third-party login(**Recommended**), please make sure your account has been connected to the third-party. If you want to use `Cookie` login, click [here](https://github.com/LeetCode-OpenSource/vscode-leetcode/issues/478#issuecomment-564757098) to see the steps.
+- **Three Switchable Coaching Modes**:
+  - **Hint (Default)**: Spoiler-free coach mode — gives targeted next-step clues and a guiding question without revealing the full solution by default.
+  - **Debug**: Automatically inspects your editor code, highlighted selection, and latest Test/Submit failure output to pinpoint logic bugs, edge cases, and complexity bottlenecks.
+  - **Explain**: Walks through the intuition from brute force to optimal approach, analyzes time/space complexity, and provides a clean reference implementation.
+- **Automatic Context Awareness**: Reads the current problem description, active solution file, selected lines, and latest Test/Submit output (with a toggleable **Include code** switch and per-problem chat sessions).
+- **One-Click Debug from Test Results**: Failed test and submission outputs appear inside the **Result** tab with a **Debug This Result with AI** button.
+- **Streaming & Reasoning Support**: Real-time SSE token streaming (with **Stop** cancellation), collapsible reasoning blocks for reasoning models (`reasoning_content`), syntax-highlighted code blocks, and one-click **Copy** / **Insert into Editor**.
+- **Works with Any OpenAI-Compatible Provider**: Built-in setup wizard (`LeetCode: Configure AI Assistant`) with presets for **OpenAI**, **DeepSeek**, **OpenRouter**, **Groq**, **Qwen (DashScope)**, **Zhipu GLM**, **Moonshot / Kimi**, **iFlytek Spark**, **Local Ollama** (no API key required), and custom endpoints. API keys are stored securely via VS Code `SecretStorage`.
 
 ## Requirements
 
-- [VS Code 1.30.1+](https://code.visualstudio.com/)
-- [Node.js 10+](https://nodejs.org)
-  > NOTE: Please make sure that `Node` is in your `PATH` environment variable. You can also use the setting `leetcode.nodePath` to specify the location of your `Node.js` executable.
+- [VS Code 1.57.0+](https://code.visualstudio.com/)
+- [Node.js 16+](https://nodejs.org/) available in your `PATH` (or configured via `leetcode.nodePath`)
 
-## Quick Start
+## Quick Start (Run From Source)
 
-![demo](https://raw.githubusercontent.com/LeetCode-OpenSource/vscode-leetcode/master/docs/gifs/demo.gif)
+```bash
+git clone https://github.com/zzzeal2026/vscode-leetcode.git
+cd vscode-leetcode
+npm install
+npm run compile
+```
 
-## Features
+1. Open the repository folder in VS Code and press **`F5`** to launch the Extension Development Host.
+2. Open the **LeetCode** view in the Activity Bar, switch endpoint (`leetcode.com` or `leetcode.cn`) if needed, and sign in.
+3. Click any problem in **Problems** to launch the two-column workbench.
+4. Click the **`AI Assistant`** tab (or **`Ask AI`** CodeLens above `@lc code=end`) and click **`Configure`** to select your AI provider and enter your API key.
 
-### Sign In/Out
+## Build a `.vsix` Package
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/LeetCode-OpenSource/vscode-leetcode/master/docs/imgs/sign_in.png" alt="Sign in" />
-</p>
+To install the extension permanently into your daily VS Code without pressing `F5`:
 
-- Simply click `Sign in to LeetCode` in the `LeetCode Explorer` will let you **sign in** with your LeetCode account.
+```bash
+npx @vscode/vsce package
+code --install-extension vscode-leetcode-*.vsix
+```
 
-- You can also use the following command to sign in/out:
-  - **LeetCode: Sign in**
-  - **LeetCode: Sign out**
+## Development & Tests
 
----
+```bash
+# Compile TypeScript
+npm run compile
 
-### Switch Endpoint
+# Run TSLint
+npm run lint
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/LeetCode-OpenSource/vscode-leetcode/master/docs/imgs/endpoint.png" alt="Switch Endpoint" />
-</p>
+# Run AI assistant unit & local streaming tests
+npm run test:assistant
+```
 
-- By clicking the button ![btn_endpoint](https://raw.githubusercontent.com/LeetCode-OpenSource/vscode-leetcode/master/docs/imgs/btn_endpoint.png) at the **explorer's navigation bar**, you can switch between different endpoints.
+## Configuration
 
-- The supported endpoints are:
+### AI Assistant & Workbench Settings
 
-  - **leetcode.com**
-  - **leetcode.cn**
+| Setting | Description | Default |
+| --- | --- | --- |
+| `leetcode.unifiedWorkspace` | Open problems in the unified two-column layout (left workbench with Problem / AI Assistant / Result tabs + right native editor). | `true` |
+| `leetcode.assistant.baseUrl` | OpenAI-compatible API Base URL (e.g. OpenAI, DeepSeek, OpenRouter, Groq, Qwen, or `http://localhost:11434/v1` for Ollama). | `"https://api.openai.com/v1"` |
+| `leetcode.assistant.model` | Model name sent to `/chat/completions`. | `"gpt-4o-mini"` |
+| `leetcode.assistant.apiKey` | Optional fallback API key. Prefer running **`LeetCode: Configure AI Assistant`** to store keys securely in VS Code `SecretStorage`. | `""` |
+| `leetcode.assistant.defaultMode` | Default coaching mode for new conversations (`hint`, `debug`, or `explain`). | `"hint"` |
+| `leetcode.assistant.temperature` | Sampling temperature (`0`–`2`). | `0.4` |
+| `leetcode.assistant.maxHistoryMessages` | Maximum recent chat messages kept in context per problem (`2`–`40`). | `12` |
+| `leetcode.assistant.systemPromptExtra` | Optional custom instructions appended to the system prompt. | `""` |
+| `leetcode.assistant.timeoutMs` | Request timeout in milliseconds (`5000`–`300000`). | `60000` |
 
-  > Note: The accounts of different endpoints are **not** shared. Please make sure you are using the right endpoint. The extension will use `leetcode.com` by default.
+### Core LeetCode Settings
 
----
+| Setting | Description | Default |
+| --- | --- | --- |
+| `leetcode.endpoint` | Active LeetCode endpoint (`leetcode` or `leetcode-cn`). | `"leetcode"` |
+| `leetcode.defaultLanguage` | Default programming language for problem templates. | `N/A` |
+| `leetcode.workspaceFolder` | Directory to store problem files. | `""` |
+| `leetcode.editor.shortcuts` | Editor CodeLens shortcuts (`submit`, `test`, `star`, `solution`, `description`, `assistant`). | `["submit", "test", "assistant"]` |
+| `leetcode.hideSolved` | Hide solved problems in the explorer tree. | `false` |
+| `leetcode.useEndpointTranslation` | Use endpoint translation when available. | `true` |
+| `leetcode.nodePath` | Custom path to the Node.js executable. | `"node"` |
+| `leetcode.useWsl` | Use Windows Subsystem for Linux. | `false` |
 
-### Pick a Problem
+## License & Acknowledgements
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/LeetCode-OpenSource/vscode-leetcode/master/docs/imgs/pick_problem.png" alt="Pick a Problem" />
-</p>
-
-- Directly click on the problem or right click the problem in the `LeetCode Explorer` and select `Preview Problem` to see the problem description.
-- Select `Show Problem` to directly open the file with the problem description.
-
-  > Note：You can specify the path of the workspace folder to store the problem files by updating the setting `leetcode.workspaceFolder`. The default value is：**$HOME/.leetcode/**.
-
-  > You can specify whether including the problem description in comments or not by updating the setting `leetcode.showCommentDescription`.
-
-  > You can switch the default language by triggering the command: `LeetCode: Switch Default Language`.
-
----
-
-### Editor Shortcuts
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/LeetCode-OpenSource/vscode-leetcode/master/docs/imgs/shortcuts.png" alt="Editor Shortcuts" />
-</p>
-
-- The extension supports 5 editor shortcuts (aka Code Lens):
-
-  - `Submit`: Submit your answer to LeetCode.
-  - `Test`: Test your answer with customized test cases.
-  - `Star/Unstar`: Star or unstar the current problem.
-  - `Solution`: Show the top voted solution for the current problem.
-  - `Description`: Show the problem description page.
-
-  > Note: You can customize the shortcuts using the setting: `leetcode.editor.shortcuts`. By default, only `Submit` and `Test` shortcuts are enabled.
-
----
-
-### Search problems by Keywords
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/LeetCode-OpenSource/vscode-leetcode/master/docs/imgs/search.png" alt="Search problems by Keywords" />
-</p>
-
-- By clicking the button ![btn_search](https://raw.githubusercontent.com/LeetCode-OpenSource/vscode-leetcode/master/docs/imgs/btn_search.png) at the **explorer's navigation bar**, you can search the problems by keywords.
-
----
-
-### Manage Session
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/LeetCode-OpenSource/vscode-leetcode/master/docs/imgs/session.png" alt="Manage Session" />
-</p>
-
-- To manage your LeetCode sessions, just clicking the `LeetCode: ***` at the bottom of the status bar. You can **switch** between sessions or **create**, **delete** a session.
-
-## Settings
-
-| Setting Name                      | Description                                                                                                                                                                                                                                                   | Default Value      |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
-| `leetcode.hideSolved`             | Specify to hide the solved problems or not                                                                                                                                                                                                                    | `false`            |
-| `leetcode.defaultLanguage`        | Specify the default language used to solve the problem. Supported languages are: `bash`, `c`, `cpp`, `csharp`, `golang`, `java`, `javascript`, `kotlin`, `mysql`, `php`, `python`,`python3`,`ruby`,`rust`, `scala`, `swift`, `typescript`                     | `N/A`              |
-| `leetcode.useWsl`                 | Specify whether to use WSL or not                                                                                                                                                                                                                             | `false`            |
-| `leetcode.endpoint`               | Specify the active endpoint. Supported endpoints are: `leetcode`, `leetcode-cn`                                                                                                                                                                               | `leetcode`         |
-| `leetcode.workspaceFolder`        | Specify the path of the workspace folder to store the problem files.                                                                                                                                                                                          | `""`               |
-| `leetcode.filePath`               | Specify the relative path under the workspace and the file name to save the problem files. More details can be found [here](https://github.com/LeetCode-OpenSource/vscode-leetcode/wiki/Customize-the-Relative-Folder-and-the-File-Name-of-the-Problem-File). |                    |
-| `leetcode.enableStatusBar`        | Specify whether the LeetCode status bar will be shown or not.                                                                                                                                                                                                 | `true`             |
-| `leetcode.editor.shortcuts`       | Specify the customized shortcuts in editors. Supported values are: `submit`, `test`, `star`, `solution` and `description`.                                                                                                                                    | `["submit, test"]` |
-| `leetcode.enableSideMode`         | Specify whether `preview`, `solution` and `submission` tab should be grouped into the second editor column when solving a problem.                                                                                                                            | `true`             |
-| `leetcode.nodePath`               | Specify the `Node.js` executable path. for example, C:\Program Files\nodejs\node.exe                                                                                                                                                                          | `node`             |
-| `leetcode.showCommentDescription` | Specify whether to include the problem description in the comments                                                                                                                                                                                            | `false`            |
-| `leetcode.useEndpointTranslation` | Use endpoint's translation (if available)                                                                                                                                                                                                                     | `true`             |
-| `leetcode.colorizeProblems`       | Add difficulty badge and colorize problems files in explorer tree                                                                                                                                                                                             | `true`             |
-| `leetcode.problems.sortStrategy`  | Specify sorting strategy for problems list                                                                                                                                                                                                                    | `None`             |
-| `leetcode.allowReportData`        | Allow LeetCode to report anonymous usage data to improve the product. list                                                                                                                                                                                    | `true`             |
-
-## Want Help?
-
-When you meet any problem, you can check out the [Troubleshooting](https://github.com/LeetCode-OpenSource/vscode-leetcode/wiki/Troubleshooting) and [FAQ](https://github.com/LeetCode-OpenSource/vscode-leetcode/wiki/FAQ) first.
-
-If your problem still cannot be addressed, feel free to reach us in the [Gitter Channel](https://gitter.im/vscode-leetcode/Lobby) or [file an issue](https://github.com/LeetCode-OpenSource/vscode-leetcode/issues/new/choose).
-
-## Release Notes
-
-Refer to [CHANGELOG](https://github.com/LeetCode-OpenSource/vscode-leetcode/blob/master/CHANGELOG.md)
-
-## Acknowledgement
-
-- This extension is based on [@skygragon](https://github.com/skygragon)'s [leetcode-cli](https://github.com/skygragon/leetcode-cli) open source project.
-- Special thanks to our [contributors](https://github.com/LeetCode-OpenSource/vscode-leetcode/blob/master/ACKNOWLEDGEMENTS.md).
+- Licensed under the [MIT License](LICENSE).
+- Based on [LeetCode-OpenSource/vscode-leetcode](https://github.com/LeetCode-OpenSource/vscode-leetcode) and [@skygragon](https://github.com/skygragon)'s [leetcode-cli](https://github.com/skygragon/leetcode-cli).

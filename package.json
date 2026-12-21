@@ -1,7 +1,7 @@
 {
     "name": "vscode-leetcode",
     "displayName": "LeetCode",
-    "description": "Solve LeetCode problems in VS Code",
+    "description": "Solve LeetCode problems in VS Code with a unified two-column workbench and an OpenAI-compatible AI coding assistant",
     "version": "0.18.4",
     "author": "LeetCode",
     "publisher": "LeetCode",
@@ -12,9 +12,9 @@
     },
     "repository": {
         "type": "git",
-        "url": "https://github.com/LeetCode-OpenSource/vscode-leetcode"
+        "url": "https://github.com/zzzeal2026/vscode-leetcode"
     },
-    "homepage": "https://github.com/LeetCode-OpenSource/vscode-leetcode/blob/master/README.md",
+    "homepage": "https://github.com/zzzeal2026/vscode-leetcode/blob/master/README.md",
     "categories": [
         "Other",
         "Snippets"
@@ -22,7 +22,9 @@
     "keywords": [
         "leetcode",
         "algorithm",
-        "interview"
+        "interview",
+        "ai",
+        "coding-assistant"
     ],
     "preview": true,
     "activationEvents": [
@@ -39,6 +41,8 @@
         "onCommand:leetcode.submitSolution",
         "onCommand:leetcode.switchDefaultLanguage",
         "onCommand:leetcode.problems.sort",
+        "onCommand:leetcode.askAssistant",
+        "onCommand:leetcode.assistant.configure",
         "onView:leetCodeExplorer"
     ],
     "main": "./out/src/extension",
@@ -141,6 +145,24 @@
                 "title": "Sort Problems",
                 "category": "LeetCode",
                 "icon": "$(sort-precedence)"
+            },
+            {
+                "command": "leetcode.askAssistant",
+                "title": "Ask AI Assistant",
+                "category": "LeetCode",
+                "icon": "$(comment-discussion)"
+            },
+            {
+                "command": "leetcode.assistant.configure",
+                "title": "Configure AI Assistant",
+                "category": "LeetCode",
+                "icon": "$(settings-gear)"
+            },
+            {
+                "command": "leetcode.assistant.clearChat",
+                "title": "Clear AI Assistant Chat",
+                "category": "LeetCode",
+                "icon": "$(trash)"
             }
         ],
         "viewsContainers": {
@@ -215,6 +237,11 @@
                     "group": "leetcode@3"
                 },
                 {
+                    "command": "leetcode.askAssistant",
+                    "when": "view == leetCodeExplorer && viewItem =~ /problem*/",
+                    "group": "leetcode@4"
+                },
+                {
                     "command": "leetcode.addFavorite",
                     "when": "view == leetCodeExplorer && viewItem == problem",
                     "group": "inline"
@@ -280,6 +307,10 @@
                 {
                     "command": "leetcode.previewProblem",
                     "group": "leetcode@4"
+                },
+                {
+                    "command": "leetcode.askAssistant",
+                    "group": "leetcode@5"
                 }
             ]
         },
@@ -649,7 +680,8 @@
                         "type": "array",
                         "default": [
                             "submit",
-                            "test"
+                            "test",
+                            "assistant"
                         ],
                         "scope": "application",
                         "items": {
@@ -659,14 +691,16 @@
                                 "test",
                                 "star",
                                 "solution",
-                                "description"
+                                "description",
+                                "assistant"
                             ],
                             "enumDescriptions": [
                                 "Submit your answer to LeetCode.",
                                 "Test your answer with customized test cases.",
                                 "Star or unstar the current problem.",
                                 "Show the top voted solution for the current problem.",
-                                "Show the problem description page."
+                                "Show the problem description page.",
+                                "Open the AI Coding Assistant for the current problem."
                             ]
                         },
                         "description": "Customize the shortcuts in editors."
@@ -676,6 +710,12 @@
                         "default": true,
                         "scope": "application",
                         "description": "Determine whether to group all webview pages into the second editor column when solving problems."
+                    },
+                    "leetcode.unifiedWorkspace": {
+                        "type": "boolean",
+                        "default": true,
+                        "scope": "application",
+                        "description": "Open problems in a unified two-column layout: left full-height workbench (switch between Problem / AI Assistant / Test Results) and right native code editor."
                     },
                     "leetcode.nodePath": {
                         "type": "string",
@@ -705,6 +745,70 @@
                         "default": true,
                         "scope": "application",
                         "description": "Allow LeetCode to report anonymous usage data to improve the product."
+                    },
+                    "leetcode.assistant.baseUrl": {
+                        "type": "string",
+                        "default": "https://api.openai.com/v1",
+                        "scope": "application",
+                        "description": "OpenAI-compatible API Base URL for the AI coding assistant (works with OpenAI, DeepSeek, OpenRouter, Groq, Qwen, local Ollama, or any compatible endpoint)."
+                    },
+                    "leetcode.assistant.model": {
+                        "type": "string",
+                        "default": "gpt-4o-mini",
+                        "scope": "application",
+                        "description": "Model name used by the AI coding assistant."
+                    },
+                    "leetcode.assistant.apiKey": {
+                        "type": "string",
+                        "default": "",
+                        "scope": "application",
+                        "description": "Optional fallback API Key. Prefer running 'LeetCode: Configure AI Assistant' to store your key securely in VS Code SecretStorage."
+                    },
+                    "leetcode.assistant.defaultMode": {
+                        "type": "string",
+                        "default": "hint",
+                        "enum": [
+                            "hint",
+                            "debug",
+                            "explain"
+                        ],
+                        "enumDescriptions": [
+                            "Heuristic coach mode: step-by-step hints without spoiling the full solution by default.",
+                            "Debug mode: diagnose bugs, edge cases, and complexity issues using your code and test output.",
+                            "Explain mode: directly explain optimal approach, complexity, and reference code."
+                        ],
+                        "scope": "application",
+                        "description": "Default coaching mode for new AI assistant conversations."
+                    },
+                    "leetcode.assistant.temperature": {
+                        "type": "number",
+                        "default": 0.4,
+                        "minimum": 0,
+                        "maximum": 2,
+                        "scope": "application",
+                        "description": "Sampling temperature for AI assistant responses."
+                    },
+                    "leetcode.assistant.maxHistoryMessages": {
+                        "type": "integer",
+                        "default": 12,
+                        "minimum": 2,
+                        "maximum": 40,
+                        "scope": "application",
+                        "description": "Maximum number of recent conversation messages sent to the model per problem."
+                    },
+                    "leetcode.assistant.systemPromptExtra": {
+                        "type": "string",
+                        "default": "",
+                        "scope": "application",
+                        "description": "Optional extra instructions appended to the AI assistant system prompt."
+                    },
+                    "leetcode.assistant.timeoutMs": {
+                        "type": "integer",
+                        "default": 60000,
+                        "minimum": 5000,
+                        "maximum": 300000,
+                        "scope": "application",
+                        "description": "HTTP timeout in milliseconds for AI assistant requests."
                     }
                 }
             }
@@ -715,6 +819,7 @@
         "compile": "tsc -p ./",
         "watch": "tsc -watch -p ./",
         "lint": "tslint --project tsconfig.json -e src/*.d.ts -t verbose",
+        "test:assistant": "npm run compile && node out/test/runAssistantTests.js",
         "build": "vsce package",
         "vs-publish": "vsce publish"
     },

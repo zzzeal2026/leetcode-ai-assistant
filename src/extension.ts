@@ -2,6 +2,9 @@
 // Licensed under the MIT license.
 
 import * as vscode from "vscode";
+import { assistantChatService } from "./assistant/assistantChatService";
+import { assistantConfig } from "./assistant/assistantConfig";
+import { assistantContextManager } from "./assistant/assistantContextManager";
 import { codeLensController } from "./codelens/CodeLensController";
 import * as cache from "./commands/cache";
 import { switchDefaultLanguage } from "./commands/language";
@@ -23,6 +26,7 @@ import { DialogType, promptForOpenOutputChannel } from "./utils/uiUtils";
 import { leetCodePreviewProvider } from "./webview/leetCodePreviewProvider";
 import { leetCodeSolutionProvider } from "./webview/leetCodeSolutionProvider";
 import { leetCodeSubmissionProvider } from "./webview/leetCodeSubmissionProvider";
+import { leetCodeWorkbenchProvider } from "./webview/leetCodeWorkbenchProvider";
 import { markdownEngine } from "./webview/markdownEngine";
 import TrackData from "./utils/trackingUtils";
 import { globalState } from "./globalState";
@@ -40,6 +44,8 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
 
         leetCodeTreeDataProvider.initialize(context);
         globalState.initialize(context);
+        assistantConfig.initialize(context);
+        assistantContextManager.initialize(context);
 
         context.subscriptions.push(
             leetCodeStatusBarController,
@@ -51,6 +57,9 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
             markdownEngine,
             codeLensController,
             explorerNodeManager,
+            assistantContextManager,
+            assistantChatService,
+            leetCodeWorkbenchProvider,
             vscode.window.registerFileDecorationProvider(leetCodeTreeItemDecorationProvider),
             vscode.window.createTreeView("leetCodeExplorer", { treeDataProvider: leetCodeTreeDataProvider, showCollapseAll: true }),
             vscode.commands.registerCommand("leetcode.deleteCache", () => cache.deleteCache()),
@@ -97,7 +106,11 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
             vscode.commands.registerCommand("leetcode.switchDefaultLanguage", () => switchDefaultLanguage()),
             vscode.commands.registerCommand("leetcode.addFavorite", (node: LeetCodeNode) => star.addFavorite(node)),
             vscode.commands.registerCommand("leetcode.removeFavorite", (node: LeetCodeNode) => star.removeFavorite(node)),
-            vscode.commands.registerCommand("leetcode.problems.sort", () => plugin.switchSortingStrategy())
+            vscode.commands.registerCommand("leetcode.problems.sort", () => plugin.switchSortingStrategy()),
+            vscode.commands.registerCommand("leetcode.askAssistant", (input?: LeetCodeNode | vscode.Uri) =>
+                leetCodeWorkbenchProvider.openAssistantTab({ target: input })),
+            vscode.commands.registerCommand("leetcode.assistant.configure", () => assistantChatService.configureAssistant()),
+            vscode.commands.registerCommand("leetcode.assistant.clearChat", () => assistantChatService.clearCurrentSession())
         );
 
         await leetCodeExecutor.switchEndpoint(plugin.getLeetCodeEndpoint());

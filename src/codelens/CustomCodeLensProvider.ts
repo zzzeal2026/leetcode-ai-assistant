@@ -87,6 +87,14 @@ export class CustomCodeLensProvider implements vscode.CodeLensProvider {
             }));
         }
 
+        if (shortcuts.indexOf("assistant") >= 0) {
+            codeLens.push(new vscode.CodeLens(range, {
+                title: "Ask AI",
+                command: "leetcode.askAssistant",
+                arguments: [document.uri],
+            }));
+        }
+
         return codeLens;
     }
 }

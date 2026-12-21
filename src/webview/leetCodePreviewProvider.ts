@@ -2,6 +2,7 @@
 // Licensed under the MIT license.
 
 import { commands, ViewColumn } from "vscode";
+import { assistantContextManager } from "../assistant/assistantContextManager";
 import { getLeetCodeEndpoint } from "../commands/plugin";
 import { Endpoint, IProblem } from "../shared";
 import { ILeetCodeWebviewOption, LeetCodeWebview } from "./LeetCodeWebview";
@@ -21,6 +22,7 @@ class LeetCodePreviewProvider extends LeetCodeWebview {
         this.description = this.parseDescription(descString, node);
         this.node = node;
         this.sideMode = isSideMode;
+        assistantContextManager.recordProblemDescription(node, descString);
         this.showWebviewInternal();
     }
 
