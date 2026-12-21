@@ -6,6 +6,26 @@ LeetCode AI Assistant is a standalone open-source VS Code extension that combine
 
 ![LeetCode AI Assistant workbench showing the LeetCode problem list, AI Hint response, and native code editor](docs/assets/leetcode-ai-assistant-workbench.png)
 
+## Install with an AI Coding Agent
+
+Copy and paste this prompt into an AI coding agent that can run terminal commands and guide you in VS Code:
+
+```text
+Install and configure the LeetCode AI Assistant VS Code extension on this machine.
+
+1. Check the prerequisites: Git (`git --version`), Node.js 20+ (`node --version`), npm (`npm --version`), and the VS Code `code` CLI (`code --version`). If `code` is missing, follow the CLI troubleshooting at the end before continuing.
+2. Clone https://github.com/zzzeal2026/leetcode-ai-assistant.git and enter the repository folder (`cd leetcode-ai-assistant`).
+3. Install dependencies with `npm install`.
+4. Compile and verify the extension with `npm run compile`, `npm run lint`, and `npm run test:assistant` (expect 14/14 passing).
+5. Package the VSIX with `npx @vscode/vsce package` (the README packaging command; `npm run build` runs `vsce package` and requires `vsce` on PATH). Version `0.18.4` produces `leetcode-ai-assistant-0.18.4.vsix`.
+6. Install the VSIX with `code --install-extension leetcode-ai-assistant-0.18.4.vsix` (if packaging produced another version, use that generated `leetcode-ai-assistant-<version>.vsix` file). Confirm `code --list-extensions --show-versions` lists `zzzeal2026.leetcode-ai-assistant@0.18.4`, and ensure `zzzeal2026.leetcode-ai-assistant` is installed and enabled in VS Code's Extensions view.
+7. Open VS Code and run `LeetCode: Configure AI Assistant` from the Command Palette (or click Configure in the AI Assistant tab). Help me choose my OpenAI-compatible provider preset or Custom OpenAI-Compatible Endpoint, then confirm the API Base URL (`leetcode.assistant.baseUrl`; default `https://api.openai.com/v1`) and model (`leetcode.assistant.model`; default `gpt-4o-mini`). If configuring manually in Settings, set only those two user settings.
+8. At the password-masked Step 3/3 prompt, let me enter the API key directly so the extension stores it in VS Code SecretStorage. Do not ask me to paste the API key into chat or a terminal command. Do not print, commit, log, echo, or persist the key yourself, and do not write `leetcode.assistant.apiKey` or any other plaintext API key to settings or repository files. Prefer the extension's SecretStorage/setup flow over plaintext settings.
+9. Run a smoke test: open the LeetCode view in the Activity Bar, sign in if needed, open a problem in the two-column workbench, switch to the AI Assistant tab, select Hint mode, and ask for a spoiler-free hint. Confirm the Hint response streams successfully and report any failure without exposing the API key.
+
+Troubleshooting: If `code` is not recognized, verify that VS Code is installed, add its CLI to PATH, reopen the terminal, and rerun `code --version`. On macOS, run "Shell Command: Install 'code' command in PATH" from the Command Palette. On Windows, the CLI is usually `%LOCALAPPDATA%\Programs\Microsoft VS Code\bin\code.cmd`. On Linux, use the `bin/code` script from your VS Code installation or invoke the CLI by its full path. If packaging fails, confirm Node.js 20+, rerun `npm install`, and resolve the reported error before retrying `npx @vscode/vsce package`.
+```
+
 ## Features
 
 ### 1. Unified Two-Column Workbench (`leetcode.unifiedWorkspace`)
@@ -30,26 +50,6 @@ Ask questions whenever you get stuck without leaving VS Code:
 
 - [VS Code 1.57.0+](https://code.visualstudio.com/)
 - [Node.js 16+](https://nodejs.org/) available in your `PATH` (or configured via `leetcode.nodePath`)
-
-## Install with an AI Coding Agent
-
-Copy and paste this prompt into an AI coding agent that can run terminal commands and guide you in VS Code:
-
-```text
-Install and configure the LeetCode AI Assistant VS Code extension on this machine.
-
-1. Check the prerequisites: Git (`git --version`), Node.js 20+ (`node --version`), npm (`npm --version`), and the VS Code `code` CLI (`code --version`). If `code` is missing, follow the CLI troubleshooting at the end before continuing.
-2. Clone https://github.com/zzzeal2026/leetcode-ai-assistant.git and enter the repository folder (`cd leetcode-ai-assistant`).
-3. Install dependencies with `npm install`.
-4. Compile and verify the extension with `npm run compile`, `npm run lint`, and `npm run test:assistant` (expect 14/14 passing).
-5. Package the VSIX with `npx @vscode/vsce package` (the README packaging command; `npm run build` runs `vsce package` and requires `vsce` on PATH). Version `0.18.4` produces `leetcode-ai-assistant-0.18.4.vsix`.
-6. Install the VSIX with `code --install-extension leetcode-ai-assistant-0.18.4.vsix` (if packaging produced another version, use that generated `leetcode-ai-assistant-<version>.vsix` file). Confirm `code --list-extensions --show-versions` lists `zzzeal2026.leetcode-ai-assistant@0.18.4`, and ensure `zzzeal2026.leetcode-ai-assistant` is installed and enabled in VS Code's Extensions view.
-7. Open VS Code and run `LeetCode: Configure AI Assistant` from the Command Palette (or click Configure in the AI Assistant tab). Help me choose my OpenAI-compatible provider preset or Custom OpenAI-Compatible Endpoint, then confirm the API Base URL (`leetcode.assistant.baseUrl`; default `https://api.openai.com/v1`) and model (`leetcode.assistant.model`; default `gpt-4o-mini`). If configuring manually in Settings, set only those two user settings.
-8. At the password-masked Step 3/3 prompt, let me enter the API key directly so the extension stores it in VS Code SecretStorage. Do not ask me to paste the API key into chat or a terminal command. Do not print, commit, log, echo, or persist the key yourself, and do not write `leetcode.assistant.apiKey` or any other plaintext API key to settings or repository files. Prefer the extension's SecretStorage/setup flow over plaintext settings.
-9. Run a smoke test: open the LeetCode view in the Activity Bar, sign in if needed, open a problem in the two-column workbench, switch to the AI Assistant tab, select Hint mode, and ask for a spoiler-free hint. Confirm the Hint response streams successfully and report any failure without exposing the API key.
-
-Troubleshooting: If `code` is not recognized, verify that VS Code is installed, add its CLI to PATH, reopen the terminal, and rerun `code --version`. On macOS, run "Shell Command: Install 'code' command in PATH" from the Command Palette. On Windows, the CLI is usually `%LOCALAPPDATA%\Programs\Microsoft VS Code\bin\code.cmd`. On Linux, use the `bin/code` script from your VS Code installation or invoke the CLI by its full path. If packaging fails, confirm Node.js 20+, rerun `npm install`, and resolve the reported error before retrying `npx @vscode/vsce package`.
-```
 
 ## Quick Start (Run From Source)
 
